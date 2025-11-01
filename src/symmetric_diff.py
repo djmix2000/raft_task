@@ -26,25 +26,25 @@ class SymmetricDiff:
         return line
 
     def run(self):
-        a = self._read_next(self.file1)
-        b = self._read_next(self.file2)
+        line1 = self._read_next(self.file1)
+        line2 = self._read_next(self.file2)
 
-        while a is not None and b is not None:
-            if a == b:
-                cur = a
-                a = self._skip_duplicates(self.file1, cur)
-                b = self._skip_duplicates(self.file2, cur)
-            elif a < b:
-                print(a, file=self.out_first)
-                a = self._skip_duplicates(self.file1, a)
+        while line1 is not None and line2 is not None:
+            if line1 == line2:
+                current_line = line1
+                line1 = self._skip_duplicates(self.file1, current_line)
+                line2 = self._skip_duplicates(self.file2, current_line)
+            elif line1 < line2:
+                print(line1, file=self.out_first)
+                line1 = self._skip_duplicates(self.file1, line1)
             else:
-                print(b, file=self.out_second)
-                b = self._skip_duplicates(self.file2, b)
+                print(line2, file=self.out_second)
+                line2 = self._skip_duplicates(self.file2, line2)
 
-        while a is not None:
-            print(a, file=self.out_first)
-            a = self._skip_duplicates(self.file1, a)
+        while line1 is not None:
+            print(line1, file=self.out_first)
+            line1 = self._skip_duplicates(self.file1, line1)
 
-        while b is not None:
-            print(b, file=self.out_second)
-            b = self._skip_duplicates(self.file2, b)
+        while line2 is not None:
+            print(line2, file=self.out_second)
+            line2 = self._skip_duplicates(self.file2, line2)
